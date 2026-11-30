@@ -3,7 +3,7 @@
 Read this before writing any UI in a prototype that has a `ds/` folder. It lists every component's exact markup, the JS API, all tokens and all icon names. Everything here is in `ds/styles.css`, `ds/ds.js`, `ds/ds-icons.js`.
 
 <!-- BEGIN GENERATED: version -->
-DS version: **1.4.0**
+DS version: **1.6.0**
 <!-- END GENERATED: version -->
 
 ## Rules
@@ -234,7 +234,7 @@ kaltura-ds takes its look from the Figma Platform DS and its names from KEP UI (
 
 | Component | Figma (Platform DS) | KEP UI (ds-react-components) | kaltura-ds | Notes |
 |---|---|---|---|---|
-| Button | Buttons > Pill (Type Primary \| Secondary \| Danger \| Translucent), Borderless | Button (variant="pill" \| "borderless", color primary \| secondary \| danger \| translucent), IconButton | ds-btn + ds-btn-primary \| -secondary \| -danger \| -translucent, ds-btn-borderless, ds-btn-icon | Figma "Pill" = KEP variant="pill" = the default filled button here. The grey button is "secondary" in KEP and here. |
+| Button | Buttons > Pill (Type Primary \| Secondary \| Danger \| Translucent), Borderless | Button (variant="pill" \| "borderless", color primary \| secondary \| danger \| translucent), IconButton | ds-btn + ds-btn-primary \| -secondary \| -danger \| -translucent, ds-btn-borderless, ds-btn-icon | Figma "Pill" = KEP variant="pill" = the default filled button here. The grey button is "secondary" in KEP and here. Icons are 24px in md, lg and xl buttons, 16px only in sm. |
 | Circular Button | Buttons > Circular | no exact match | ds-btn-circular | Dark translucent media-overlay button. |
 | Split Button | Split Button | SplitButton (action button, menu toggle button, menu) | ds-split-button, ds-split-button-action, ds-split-button-menu-toggle, ds-split-button-menu |  |
 | Input | Input Fields > Text Single Line | BaseInput | ds-input |  |
@@ -308,11 +308,11 @@ Base `ds-btn` + size (`ds-btn-sm` 24px | `-md` 32px | `-lg` 40px | `-xl` 48px) +
 ```html
 <button class="ds-btn ds-btn-md ds-btn-primary">Save</button>
 <button class="ds-btn ds-btn-md ds-btn-secondary ds-btn-borderless">Cancel</button>
-<button class="ds-btn ds-btn-md ds-btn-primary"><ds-icon name="plus" size="16"></ds-icon> New</button>
+<button class="ds-btn ds-btn-md ds-btn-primary"><ds-icon name="add" size="24"></ds-icon> New</button>
 <button class="ds-btn ds-btn-md ds-btn-secondary ds-btn-icon" aria-label="More"><ds-icon name="more-horizontal" size="24"></ds-icon></button>
 <button class="ds-btn ds-btn-md ds-btn-danger" disabled>Delete</button>
 ```
-Icon-only sizing: the CSS forces the icon to 24px in `-md` and `-lg` icon buttons; use `size="16"` in `-sm`.
+Icon sizing: every icon in a `-md`, `-lg` or `-xl` button is 24px (icon-only buttons, icons next to the label, the split button's chevron and dropdown chevrons alike); write `size="24"` there. Only `-sm` buttons use `size="16"`. The CSS and `ds.js` enforce it, so a stray `size="16"` in a medium or larger button still draws at 24px. In those buttons pick an icon that has a 24px version (`add`, not the 16px-only `plus`); a 16px-only icon is stretched to 24px.
 
 Processing (an action is running): add `ds-btn-processing` and `aria-busy="true"`, or call `DS.setProcessing(btn, true)` / `DS.setProcessing(btn, false)`. The content is hidden but the button keeps its width and background; a centered spinner turns in its place (12px in `-sm`, 16px in `-md`, 20px in `-lg`/`-xl`; white on primary/danger/translucent, `tone-1` on secondary, primary/danger color when borderless). Clicks, Enter and Space are ignored while it is set. Do not also add `disabled` (that switches to the outline disabled look). Works with `ds-btn-icon` too.
 ```html
@@ -332,7 +332,7 @@ Circular (media overlay buttons, dark translucent bg): `ds-btn-circular` + `ds-b
 ```
 
 ### Split Button (button + menu of related actions)
-Names follow KEP UI's `SplitButton`. Wrapper `div.ds-split-button[role=group]` (give it `aria-label`) holds the **action button** `button.ds-btn.ds-split-button-action`, the **menu toggle button** `button.ds-btn.ds-split-button-menu-toggle` (`aria-haspopup="menu"`, `aria-expanded="false"`, `aria-label="More <label> actions"`, contains `<ds-icon name="chevron-down" size="16">`) and the **menu** `div.ds-select-menu.ds-split-button-menu[role=menu]` with items `button.ds-select-item[role=menuitem]` + `span.ds-select-item-label`. Give both buttons the same size (`ds-btn-md` 32px | `-lg` 40px | `-xl` 48px; no `-sm`) and color (`ds-btn-primary` is the design; `-secondary` and `-danger` also work). Optional start icon in the action button: `<ds-icon name="..." size="24">` before the label.
+Names follow KEP UI's `SplitButton`. Wrapper `div.ds-split-button[role=group]` (give it `aria-label`) holds the **action button** `button.ds-btn.ds-split-button-action`, the **menu toggle button** `button.ds-btn.ds-split-button-menu-toggle` (`aria-haspopup="menu"`, `aria-expanded="false"`, `aria-label="More <label> actions"`, contains `<ds-icon name="chevron-down" size="24">`) and the **menu** `div.ds-select-menu.ds-split-button-menu[role=menu]` with items `button.ds-select-item[role=menuitem]` + `span.ds-select-item-label`. Give both buttons the same size (`ds-btn-md` 32px | `-lg` 40px | `-xl` 48px; no `-sm`) and color (`ds-btn-primary` is the design; `-secondary` and `-danger` also work). Optional start icon in the action button: `<ds-icon name="..." size="24">` before the label.
 
 Behavior (`ds.js`): the toggle opens the menu below, right-aligned (`ds-split-button-open` on the wrapper, `aria-expanded` on the toggle); picking an item, clicking outside, Escape or tabbing out closes it. ArrowDown/ArrowUp on either button opens it and focuses the first/last item; arrows, Home, End move. The action button and the menu items are plain buttons and fire no DS event: add your own `click` listeners. States: hover and focus per half (focus = brighter fill, no ring), open, disabled (put `disabled` on BOTH buttons: one tone-4 outline), processing (`DS.setProcessing(actionBtn, true)`: spinner replaces the action label, the toggle keeps its color but the menu can't open). Disabled item: `aria-disabled="true"`.
 ```html
@@ -340,7 +340,7 @@ Behavior (`ds.js`): the toggle opens the menu below, right-aligned (`ds-split-bu
   <button type="button" class="ds-btn ds-btn-md ds-btn-primary ds-split-button-action">Publish</button>
   <button type="button" class="ds-btn ds-btn-md ds-btn-primary ds-split-button-menu-toggle"
           aria-haspopup="menu" aria-expanded="false" aria-label="More Publish actions">
-    <ds-icon name="chevron-down" size="16"></ds-icon>
+    <ds-icon name="chevron-down" size="24"></ds-icon>
   </button>
   <div class="ds-select-menu ds-split-button-menu" role="menu">
     <button type="button" class="ds-select-item" role="menuitem" data-action="schedule"><span class="ds-select-item-label">Schedule</span></button>
@@ -495,7 +495,7 @@ Behavior (`ds.js` adds the combobox ARIA itself): focusing or clicking the field
 
 ### Menu (action menu from a button)
 KEP `Menu`. Same look as the select menu. `div.ds-menu-wrapper` > the trigger (any button with `aria-haspopup="menu" aria-expanded="false"`) + `div.ds-select-menu.ds-menu[role=menu][aria-label]` holding:
-- items `button.ds-select-item.ds-menu-item[role=menuitem]` > optional `<ds-icon class="ds-menu-item-start-icon" size="16">`, `span.ds-select-item-label` (truncates), optional right icon `<ds-icon class="ds-menu-item-icon" size="16">` (KEP `icon`). Disabled: `aria-disabled="true"`.
+- items `button.ds-select-item.ds-menu-item[role=menuitem]` > optional `<ds-icon class="ds-menu-item-start-icon" size="24">`, `span.ds-select-item-label` (truncates), optional right icon `<ds-icon class="ds-menu-item-icon" size="24">` (KEP `icon`). Disabled: `aria-disabled="true"`.
 - a sub-menu (KEP `NestedMenuItem`): `div.ds-nested-menu-item` > item button with `aria-haspopup="menu" aria-expanded="false"` and a `chevron-right` right icon, then `div.ds-select-menu.ds-menu.ds-nested-menu[role=menu]` with its items.
 - divider `<hr class="ds-menu-divider-item">` (KEP `MenuDividerItem`) and section title `<div class="ds-menu-section-title" role="presentation">` (KEP `MenuSectionTitle`; add `ds-menu-section-title-lead` when it is the first row).
 Items are plain buttons: handle their `click`; the menu closes by itself. `ds.js` opens / closes it (click, Enter, Space or ArrowDown on the trigger), moves with arrows / Home / End, opens a sub-menu on hover, ArrowRight, Enter or Space and closes it with ArrowLeft or Escape, closes on Escape, outside click or Tab, returns focus to the trigger, and opens it above / aligned right when there is no room.
@@ -503,9 +503,9 @@ Items are plain buttons: handle their `click`; the menu closes by itself. `ds.js
 <div class="ds-menu-wrapper">
   <button type="button" class="ds-btn ds-btn-md ds-btn-secondary" aria-haspopup="menu" aria-expanded="false">Actions</button>
   <div class="ds-select-menu ds-menu" role="menu" aria-label="Actions">
-    <button type="button" class="ds-select-item ds-menu-item" role="menuitem"><ds-icon class="ds-menu-item-start-icon" name="edit" size="16"></ds-icon><span class="ds-select-item-label">Edit</span></button>
+    <button type="button" class="ds-select-item ds-menu-item" role="menuitem"><ds-icon class="ds-menu-item-start-icon" name="edit" size="24"></ds-icon><span class="ds-select-item-label">Edit</span></button>
     <div class="ds-nested-menu-item">
-      <button type="button" class="ds-select-item ds-menu-item" role="menuitem" aria-haspopup="menu" aria-expanded="false"><span class="ds-select-item-label">Share</span><ds-icon class="ds-menu-item-icon" name="chevron-right" size="16"></ds-icon></button>
+      <button type="button" class="ds-select-item ds-menu-item" role="menuitem" aria-haspopup="menu" aria-expanded="false"><span class="ds-select-item-label">Share</span><ds-icon class="ds-menu-item-icon" name="chevron-right" size="24"></ds-icon></button>
       <div class="ds-select-menu ds-menu ds-nested-menu" role="menu" aria-label="Share">
         <button type="button" class="ds-select-item ds-menu-item" role="menuitem"><span class="ds-select-item-label">Copy link</span></button>
       </div>
@@ -635,7 +635,7 @@ Loading as skeleton rows (KEP `LoadingContent`, Figma "Skeleton"; preferred whil
       <td class="ds-table-col-icon"><ds-icon class="ds-table-icon" name="file"></ds-icon></td>
       <td class="ds-table-cell-highlight">Document 1</td>
       <td>10/09/21</td>
-      <td class="ds-table-col-action"><button class="ds-btn ds-btn-md ds-btn-secondary ds-btn-borderless ds-btn-icon" aria-label="More actions"><ds-icon name="more-horizontal" size="16"></ds-icon></button></td>
+      <td class="ds-table-col-action"><button class="ds-btn ds-btn-md ds-btn-secondary ds-btn-borderless ds-btn-icon" aria-label="More actions"><ds-icon name="more-horizontal" size="24"></ds-icon></button></td>
     </tr></tbody>
   </table>
   <div class="ds-table-pagination">
@@ -681,7 +681,7 @@ Floating/toast: add `ds-alert-floating` (solid colored bg, white text, 48px, ico
 `div.ds-tooltip` + direction `ds-tooltip-top` | `-bottom` | `-left` | `-right` containing `div.ds-tooltip-body` and `div.ds-tooltip-arrow` (inline SVG triangle; copy it). The direction names the arrow's side: `-top` body above, arrow below pointing down; `-bottom` arrow above pointing up; `-right` arrow on the right pointing right; `-left` arrow on the left pointing left. For hover tooltips wrap trigger + tooltip in `div.ds-tooltip-trigger` (or a `span` inside inline content). Like KEP's Tooltip it shows on hover after a short delay and while the trigger has keyboard focus, Escape hides it, and `ds.js` links it to the trigger (`role="tooltip"`, `aria-describedby`) and flips it to the other side when there is no room. Inside a trigger, `-top` places it ABOVE the trigger and `-bottom` BELOW it (prefer these two). Beside the trigger add the side it sits on: right of the trigger = `ds-tooltip-left ds-tooltip-place-right`; left of the trigger = `ds-tooltip-right ds-tooltip-place-left` (these flip left / right too). Arrow SVGs for those: left `<svg width="9" height="14" viewBox="0 0 9 14" fill="none"><path d="M9 0L2 5.4Q0 7 2 8.6L9 14Z" fill="currentColor"/></svg>`, right `<svg width="9" height="14" viewBox="0 0 9 14" fill="none"><path d="M0 0L7 5.4Q9 7 7 8.6L0 14Z" fill="currentColor"/></svg>`. `ds-text-truncate` = one-line ellipsis, max 260px.
 ```html
 <div class="ds-tooltip-trigger">
-  <button class="ds-btn ds-btn-md ds-btn-secondary ds-btn-icon" aria-label="Add"><ds-icon name="plus" size="16"></ds-icon></button>
+  <button class="ds-btn ds-btn-md ds-btn-secondary ds-btn-icon" aria-label="Add"><ds-icon name="add" size="24"></ds-icon></button>
   <div class="ds-tooltip ds-tooltip-top">
     <div class="ds-tooltip-body">Add item</div>
     <div class="ds-tooltip-arrow"><svg width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M0 0L5.4 7Q7 9 8.6 7L14 0Z" fill="currentColor"/></svg></div>

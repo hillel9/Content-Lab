@@ -263,9 +263,15 @@ html, body {
 
 /* Sizes */
 .ds-btn-sm { height: 24px; min-width: 70px; padding: 0 var(--ds-space-2-5); font-size: var(--ds-font-size-3); }
-.ds-btn-md { height: 32px; min-width: 86px; padding: 0 var(--ds-space-3-5); }
+.ds-btn-md { height: 32px; min-width: 86px; padding: 0 var(--ds-space-3); }
 .ds-btn-lg { height: 40px; min-width: 99px; padding: 0 var(--ds-space-4-5); font-size: var(--ds-font-size-5); }
 .ds-btn-xl { height: 48px; min-width: 99px; padding: 0 var(--ds-space-5-5); font-size: var(--ds-font-size-5); }
+
+/* Icons: 24px in medium and larger buttons (16px only in small ones).
+   ds.js also draws <ds-icon> with the 24px artwork here, even when it says size="16". */
+.ds-btn.ds-btn-md > svg, .ds-btn.ds-btn-md ds-icon svg,
+.ds-btn.ds-btn-lg > svg, .ds-btn.ds-btn-lg ds-icon svg,
+.ds-btn.ds-btn-xl > svg, .ds-btn.ds-btn-xl ds-icon svg { width: 24px; height: 24px; }
 
 /* Variants */
 .ds-btn-primary { background: var(--ds-primary); color: var(--ds-primary-text-contrast); }
@@ -453,7 +459,7 @@ html, body {
 .ds-split-button-action.ds-btn-lg,
 .ds-split-button-action.ds-btn-xl { padding: 0 var(--ds-space-4); }
 
-/* Menu toggle button: 16px chevron, 1px divider on its left */
+/* Menu toggle button: chevron (24px from medium up, like every button icon), 1px divider on its left */
 .ds-split-button-menu-toggle {
   padding: 0 var(--ds-space-2);
   border-top-left-radius: 0;

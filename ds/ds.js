@@ -78,11 +78,15 @@
 
   function renderIcon(el) {
     var size = el.getAttribute('size') === '16' ? 16 : 24;
+    // icons in medium and larger buttons are always 24px
+    var inBigBtn = el.closest('.ds-btn.ds-btn-md, .ds-btn.ds-btn-lg, .ds-btn.ds-btn-xl');
+    if (size === 16 && inBigBtn) size = 24;
     var name = el.getAttribute('name');
     var registry = window.DS_ICONS;
     if (!registry || !name) { el.innerHTML = ''; return; }
 
-    var svg = (registry[size] && registry[size][name]) || (registry[24] && registry[24][name]);
+    var svg = (registry[size] && registry[size][name]) || (registry[24] && registry[24][name]) ||
+      (inBigBtn && registry[16] && registry[16][name]);
     if (!svg) {
       if (!warned[name]) {
         warned[name] = true;
@@ -2127,7 +2131,7 @@
   /* ---------- public API ---------- */
 
   window.DS = {
-    version: '1.4.0',
+    version: '1.6.0',
     setTheme: setTheme,
     getTheme: getTheme,
     showToast: showToast,
