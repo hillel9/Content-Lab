@@ -28,6 +28,15 @@ This is a UI prototype built with our design system (DS). Plain HTML, CSS and JS
 3. Open every page and check for visual problems and console errors.
 4. To undo an update, restore `ds/` from the last commit (`git checkout -- ds`).
 
+## Updating the comments app
+
+`comments.js` comes from the `hillel9/prototype-comments` repo. Don't edit it here; change it in that repo.
+
+1. Run `./update-comments.sh` (latest) or `./update-comments.sh <commit>` (a specific version).
+2. Show me what it printed.
+3. It only replaces `comments.js`. Comments stay in the Google Sheet, and the `<script src="comments.js" ...>` line in `index.html` is never changed.
+4. The installed version is in `comments.VERSION`.
+
 ## DS version
 
 The version in use is in `ds/VERSION`. Tell me when asked.
