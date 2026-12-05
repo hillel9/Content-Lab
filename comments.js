@@ -93,15 +93,17 @@
     '.pc-pop-actions{display:flex;justify-content:flex-end;gap:var(--ds-space-1,8px)}',
     '.pc-panel{position:fixed;top:0;right:0;bottom:0;width:360px;z-index:2147483001;background:var(--ds-background,#fff);box-shadow:var(--ds-shadow-floating,0 6px 24px rgba(0,0,0,.18));display:flex;flex-direction:column;transform:translateX(100%);transition:transform .2s;font-size:var(--ds-font-size-4,16px)}',
     '.pc-panel .pc-meta,.pc-panel .pc-meta b,.pc-panel .pc-tab,.pc-panel .pc-check,.pc-panel .pc-status,.pc-panel .pc-btn{font-size:var(--ds-font-size-4,16px)}',
-    '.pc-add{margin:var(--ds-space-2,16px) var(--ds-space-2,16px) 0;padding:var(--ds-space-1-5,12px) var(--ds-space-2,16px);border-radius:8px}',
+    '.pc-add{margin:var(--ds-space-3,24px) var(--ds-space-3,24px) 0;padding:var(--ds-space-1-5,12px) var(--ds-space-2,16px);border-radius:8px}',
     '.pc-panel.is-open{transform:none}',
-    '.pc-head{display:flex;align-items:center;justify-content:space-between;padding:var(--ds-space-2,16px);border-bottom:1px solid var(--ds-tone-7,#eee)}',
-    '.pc-head b{font-size:var(--ds-font-size-4,16px)}',
-    '.pc-tabs{display:flex;gap:var(--ds-space-1,8px);padding:var(--ds-space-1-5,12px) var(--ds-space-2,16px);align-items:center;flex-wrap:wrap}',
+    '.pc-head{display:flex;align-items:center;justify-content:space-between;padding:var(--ds-space-3,24px);border-bottom:1px solid var(--ds-tone-7,#eee)}',
+    '.pc-head b{font-size:var(--ds-font-size-6,22px);font-weight:var(--ds-font-weight-bold,700)}',
+    '.pc-close{font:inherit;border:0;background:none;padding:0;width:32px;height:32px;border-radius:8px;cursor:pointer;color:var(--ds-tone-2,#444);font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center}',
+    '.pc-close:hover{background:var(--ds-tone-8,#f2f2f2);color:var(--ds-tone-1,#222)}',
+    '.pc-tabs{display:flex;gap:var(--ds-space-1,8px);padding:var(--ds-space-1-5,12px) var(--ds-space-3,24px);align-items:center;flex-wrap:wrap}',
     '.pc-tab{font:inherit;border:1px solid var(--ds-tone-6,#ccc);background:none;border-radius:999px;padding:var(--ds-space-0-5,4px) var(--ds-space-1-5,12px);cursor:pointer;color:inherit}',
     '.pc-tab.is-on{background:var(--ds-tone-1,#222);border-color:var(--ds-tone-1,#222);color:var(--ds-background,#fff)}',
     '.pc-check{margin-left:auto;display:flex;gap:var(--ds-space-0-5,4px);align-items:center;color:var(--ds-tone-3,#666)}',
-    '.pc-list{flex:1;overflow:auto;padding:0 var(--ds-space-2,16px) var(--ds-space-2,16px)}',
+    '.pc-list{flex:1;overflow:auto;padding:0 var(--ds-space-3,24px) var(--ds-space-3,24px)}',
     '.pc-item{padding:var(--ds-space-1-5,12px);border-radius:10px;margin-top:var(--ds-space-1,8px);background:var(--ds-tone-8,#f6f6f6);cursor:pointer}',
     '.pc-item:hover{background:var(--ds-primary-tint-6,#eef5ff)}',
     '.pc-item.is-resolved{opacity:.55}',
@@ -112,7 +114,7 @@
     '.pc-state{font-family:ui-monospace,Menlo,monospace;font-size:var(--ds-font-size-1,11px);color:var(--ds-primary,#006efa)}',
     '.pc-foot{display:flex;justify-content:flex-end;align-items:center}',
     '.pc-empty{color:var(--ds-tone-3,#666);padding:var(--ds-space-3,24px) 0;text-align:center}',
-    '.pc-status{padding:var(--ds-space-1,8px) var(--ds-space-2,16px);color:var(--ds-tone-3,#666);font-size:var(--ds-font-size-2,12px);border-top:1px solid var(--ds-tone-7,#eee)}'
+    '.pc-status{padding:var(--ds-space-1,8px) var(--ds-space-3,24px);color:var(--ds-tone-3,#666);font-size:var(--ds-font-size-2,12px);border-top:1px solid var(--ds-tone-7,#eee)}'
   ].join('\n');
 
   var root, layer, bar, panel, listEl, statusEl, countBtn, hint, pop;
@@ -141,7 +143,7 @@
 
     panel = h('aside', 'pc-panel');
     var head = h('div', 'pc-head'); head.append(h('b', null, 'Comments'));
-    var close = h('button', 'pc-btn', 'Close'); close.onclick = function () { panel.classList.remove('is-open'); };
+    var close = h('button', 'pc-close', '\u00d7'); close.title = 'Close'; close.setAttribute('aria-label', 'Close'); close.onclick = function () { panel.classList.remove('is-open'); };
     head.append(close);
     var tabs = h('div', 'pc-tabs');
     [['here', 'This state'], ['all', 'All states']].forEach(function (t) {
